@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/*  ORÉL — luxury fragrance design system                              */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Palette — black + deep purple, champagne accents */
+  --color-ink: #07060a;
+  --color-ink-soft: #0e0b15;
+  --color-ink-raise: #15101f;
+  --color-plum: #1a1030;
+  --color-plum-deep: #110a22;
+  --color-violet: #6d49b5;
+  --color-amethyst: #9b6dff;
+  --color-amethyst-soft: #b89bff;
+  --color-ivory: #f4eee3;
+  --color-ivory-dim: #cabfd6;
+  --color-gold: #c7a25c;
+  --color-gold-light: #e8d3a0;
+  --color-gold-deep: #8a6d34;
+  --color-amber: #b9772a;
+
+  /* shadcn semantic tokens (mapped to our palette) */
+  --color-background: #07060a;
+  --color-foreground: #f4eee3;
+  --color-muted: #15101f;
+  --color-muted-foreground: #cabfd6;
+  --color-border: rgba(199, 162, 92, 0.18);
+  --color-card: #0e0b15;
+  --color-card-foreground: #f4eee3;
+  --color-primary: #c7a25c;
+  --color-primary-foreground: #07060a;
+  --color-accent: #9b6dff;
+  --color-ring: #9b6dff;
+
+  /* Typography */
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-jost);
+
+  /* Motion */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* shadcn radius scale */
+  --radius: 0.25rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-ink);
+  --foreground: var(--color-ivory);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis owns scrolling */
+  background: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(140% 80% at 50% -10%, rgba(45, 26, 82, 0.5) 0%, transparent 55%),
+    radial-gradient(120% 70% at 50% 110%, rgba(40, 22, 70, 0.4) 0%, transparent 55%),
+    var(--color-ink);
+  background-attachment: fixed;
+  color: var(--color-ivory);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Lenis recommended styles ----------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor: hide native on pointer-fine devices --------------- */
+@media (pointer: fine) {
+  * {
+    cursor: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+  }
+
+  /* Champagne gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(
+      100deg,
+      var(--color-gold-deep) 0%,
+      var(--color-gold-light) 45%,
+      var(--color-gold) 70%,
+      var(--color-gold-light) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tracking-luxe {
+    letter-spacing: 0.3em;
+  }
+  .tracking-wide-luxe {
+    letter-spacing: 0.5em;
+  }
+
+  /* Soft vignette to frame cinematic sections */
+  .vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 90% at 50% 40%,
+      transparent 40%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  }
+
+  /* Film grain overlay */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 0.6s steps(2) infinite;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Keyframes                                                          */
+/* ------------------------------------------------------------------ */
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(3%, 3%); }
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-shimmer {
+  animation: shimmer 6s linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .grain::before,
+  .animate-shimmer {
+    animation: none !important;
+  }
 }
