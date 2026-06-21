@@ -36,8 +36,7 @@ export function MaisonCTA() {
         transition={{ duration: 1.1, delay: 0.25, ease }}
         className="mt-8 max-w-md font-sans text-sm font-light leading-relaxed text-ivory-dim"
       >
-        Recibe en privado nuestras ediciones limitadas, invitaciones a la maison
-        de Grasse y la presentación de cada nueva fragancia antes que nadie.
+        Recibe correos de los nuevos lanzamientos y accede a las fragancias antes que nadie.
       </motion.p>
 
       <motion.form

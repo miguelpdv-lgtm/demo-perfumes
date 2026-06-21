@@ -32,9 +32,6 @@ export function Footer() {
             © {new Date().getFullYear()} Demo-Perfume · Todos los derechos
             reservados
           </p>
-          <p className="font-sans text-[0.65rem] uppercase tracking-luxe text-ivory-dim/60">
-            Grasse, Francia
-          </p>
         </div>
       </div>
     </footer>

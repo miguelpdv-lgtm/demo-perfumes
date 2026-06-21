@@ -45,7 +45,7 @@ export function Hero() {
           transition={{ delay: 0.2, duration: 1.2, ease }}
           className="mb-5 font-sans text-[0.6rem] uppercase tracking-wide-luxe text-amethyst-soft/80 md:text-[0.65rem]"
         >
-          Maison de Alta Perfumería · Grasse · 1920
+          Perfumeria
         </motion.p>
 
         <h1 className="font-display text-[clamp(2.6rem,8vw,6.5rem)] font-light leading-[0.9] tracking-tight">
